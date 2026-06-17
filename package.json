@@ -1,0 +1,20 @@
+{
+  "name": "wp-secure-plugin-updates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A WordPress plugin lab for safer plugin auto-update routines.",
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "env:logs": "wp-env logs",
+    "wp": "wp-env run cli wp",
+    "lint:php": "find . -path ./node_modules -prune -o -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "test:first-seen": "wp-env run cli wp eval-file /var/www/html/wp-content/plugins/wp-secure-plugin-updates/scripts/test-first-seen-ledger.php",
+    "playground": "wp-playground server --mount=.:/wordpress/wp-content/plugins/wp-secure-plugin-updates --blueprint=playground/blueprint.json"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^11.6.0",
+    "@wp-playground/cli": "^3.1.34"
+  }
+}
